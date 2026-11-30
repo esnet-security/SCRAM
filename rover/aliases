@@ -8,3 +8,9 @@ alias clab='docker run --rm -it --privileged \
   -v "$PWD":"$PWD" \
   -w $(pwd) \
   ghcr.io/srl-labs/clab containerlab'
+
+alias clab-cap='docker run --rm -i --privileged --network host --pid host \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v /var/run/netns:/var/run/netns -v /etc/hosts:/etc/hosts \
+  -v "$PWD":"$PWD" -w "$PWD" \
+  ghcr.io/srl-labs/clab containerlab capture'
